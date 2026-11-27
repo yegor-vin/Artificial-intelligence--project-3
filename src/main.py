@@ -2,6 +2,8 @@ import random
 import numpy as np
 from k_means_centroid import kMeansCentroid
 from visualization import plotPoints, plotClusters
+from select_centers import selectCenters
+from k_means_medoid import kMeansMedoid
 
 
 def main():
@@ -41,14 +43,17 @@ def main():
     testingK = [10, 15, 20, 25, 30]
 
     for k in testingK:
-        indices = np.random.choice(len(npPoints), size=k, replace=False)
-        centers = npPoints[indices]
+        centers = selectCenters(npPoints, k)
 
         plotPoints(npPoints, initialPoints, f"../results/points-{k}")
 
         labelsCentroid, centersCentroid =  kMeansCentroid(npPoints, k, centers, 1000)
 
-        success = plotClusters(npPoints, labelsCentroid, centersCentroid, "k-means (centroid)", f"../results/clusters-centroid--{k}")
+        success = plotClusters(npPoints, labelsCentroid, centersCentroid, "k-means (centroid)", f"../results/suclusters-centroid--{k}")
+
+        labelsMedoid, centersMedoid =  kMeansMedoid(npPoints, k, centers, 1000)
+
+        success = plotClusters(npPoints, labelsMedoid, centersMedoid, "k-means (medoid)", f"../results/suclusters-medoid--{k}")
 
 
 

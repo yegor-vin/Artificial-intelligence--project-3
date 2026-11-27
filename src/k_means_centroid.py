@@ -1,7 +1,4 @@
-import math
 import numpy as np
-
-
 
 def kMeansCentroid(pointsArr, k, centers, iterations):
 
@@ -14,7 +11,6 @@ def kMeansCentroid(pointsArr, k, centers, iterations):
         new_labels = d.argmin(axis=1)
 
         if labels is not None and np.array_equal(labels, new_labels):
-            print("------")
             break
         labels = new_labels
 
