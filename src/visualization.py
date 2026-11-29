@@ -76,12 +76,12 @@ def plotPoints(pts, initialPoints=None, filename=None, show=False):
     ax.scatter(pts[:, 0], pts[:, 1], s=1, c="steelblue", linewidths=0)
     if initialPoints is not None:
         ip = np.asarray(initialPoints)
-        ax.scatter(ip[:, 0], ip[:, 1], s=40, c="red", marker="o", label="initial 20 points")
+        ax.scatter(ip[:, 0], ip[:, 1], s=40, c="red", marker="o", label=f"starting centers (k = {len(ip)})")
         ax.legend(loc="upper right")
     ax.set_xlim(-5000, 5000)
     ax.set_ylim(-5000, 5000)
     ax.set_aspect("equal")
-    ax.set_title(f"Generated points (n = {len(pts)})")
+    ax.set_title(f"Generated points (n = {len(pts)})" + (f" | k = {len(initialPoints)}" if initialPoints is not None else ""))
     ax.grid(True, linewidth=0.3, alpha=0.5)
     fig.tight_layout()
     if filename:
