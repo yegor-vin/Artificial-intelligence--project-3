@@ -45,38 +45,41 @@ def main():
     testingK = [10, 15, 20, 25, 30]
     successCount = 0
 
-    for k in testingK:
-        centers = selectCenters(npPoints, k)
+    for i in range(3):
+        for k in testingK:
+            centers = selectCenters(npPoints, k)
 
-        plotPoints(npPoints, centers, os.path.join(RESULTS, f"points-{k}"))
+            plotPoints(npPoints, centers, os.path.join(RESULTS, f"points-{k}--{i}"))
 
-        labelsCentroid, centersCentroid =  kMeansCentroid(npPoints, k, centers, 1000)
+            labelsCentroid, centersCentroid = kMeansCentroid(npPoints, k, centers, 1000)
 
-        success = plotClusters(npPoints, labelsCentroid, centersCentroid, "k-means (centroid)", os.path.join(RESULTS, "k_means_centroid", f"clusters-centroid--{k}"))
+            success = plotClusters(npPoints, labelsCentroid, centersCentroid, "k-means (centroid)",
+                                   os.path.join(RESULTS, "k_means_centroid", f"clusters-centroid--{k}--{i}"))
 
-        if success:
-            successCount += 1
+            if success:
+                successCount += 1
 
-        labelsMedoid, centersMedoid =  kMeansMedoid(npPoints, k, centers, 1000)
+            labelsMedoid, centersMedoid = kMeansMedoid(npPoints, k, centers, 1000)
 
-        success = plotClusters(npPoints, labelsMedoid, centersMedoid, "k-means (medoid)", os.path.join(RESULTS, "k_means_medoid", f"clusters-medoid--{k}"))
+            success = plotClusters(npPoints, labelsMedoid, centersMedoid, "k-means (medoid)",
+                                   os.path.join(RESULTS, "k_means_medoid", f"clusters-medoid--{k}--{i}"))
 
-        if success:
-            successCount += 1
+            if success:
+                successCount += 1
 
-        labelsDivisive, centersDivisive =  divisiveClustering(npPoints, k, 1000)
+            labelsDivisive, centersDivisive = divisiveClustering(npPoints, k, 1000)
 
-        success = plotClusters(npPoints, labelsDivisive, centersDivisive, "divisive clustering (centroid)", os.path.join(RESULTS, "divisive_clustering", f"divisive-clustering--{k}"))
+            success = plotClusters(npPoints, labelsDivisive, centersDivisive, "divisive clustering (centroid)",
+                                   os.path.join(RESULTS, "divisive_clustering", f"divisive-clustering--{k}--{i}"))
 
-        if success:
-            successCount += 1
+            if success:
+                successCount += 1
+
 
     print(f"Found {successCount} successful clusterers (average distance from points to center is less than 500)")
-    print(f"{len(testingK) * 3 - successCount} unsuccessful clusterers (average distance from points to center is greater than 500)")
+    print(f"{len(testingK) * 3 * 3 - successCount} unsuccessful clusterers (average distance from points to center is greater than 500)")
 
-
-
-
+    return
 
 
 if __name__ == "__main__":
